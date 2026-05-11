@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:18-bookworm # Ou 'postgres:latest' se preferir a última
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: meu_banco
+    ports:
+      - '5432:5432'
+    volumes:
+      # MUDANÇA AQUI: Apontamos para a pasta pai, não para a /data
+      - postgres_data:/var/lib/postgresql
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_container
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - '8080:80'
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
